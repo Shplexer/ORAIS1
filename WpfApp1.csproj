@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Image1.png" />
+    <None Remove="Image5.png" />
+    <None Remove="Image6.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Infragistics.WPF.Charts.Trial" Version="25.1.22" />
+    <PackageReference Include="Infragistics.WPF.DataVisualization.Trial" Version="25.1.22" />
+    <PackageReference Include="Infragistics.WPF.Math.Trial" Version="25.1.22" />
+    <PackageReference Include="Infragistics.WPF.SurfaceChart3D.Trial" Version="25.1.22" />
+    <PackageReference Include="Infragistics.WPF.Trial" Version="25.1.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Image1.png" />
+    <Resource Include="Image5.png" />
+    <Resource Include="Image6.png" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,183 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:WpfApp1"
+    xmlns:ig="http://schemas.infragistics.com/xaml"
+    x:Class="WpfApp1.MainWindow"
+    mc:Ignorable="d"
+    Title="Оптимизация химико-технологической системы" WindowState="Maximized" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Информация">
+                <MenuItem Header="Задача оптимизации" Click="OptimizationTask_Click"/>
+                <MenuItem Header="Формализованное описание задачи оптимизации" Click="FormalDescription_Click"/>
+            </MenuItem>
+        </Menu>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="345"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+
+
+            <!-- Left Panel - Controls -->
+            <StackPanel Grid.Column="0" Margin="10">
+                <GroupBox Margin="0,0,0,10">
+                    <StackPanel>
+                        <Label Content="Вариант:"/>
+                        <ComboBox x:Name="VarComboBox" SelectedIndex="4" SelectionChanged="VarComboBox_SelectionChanged">
+                            <ComboBoxItem Content="1 Вариант"/>
+                            <ComboBoxItem Content="2 Вариант"/>
+                            <ComboBoxItem Content="3 Вариант"/>
+                            <ComboBoxItem Content="4 Вариант"/>
+                            <ComboBoxItem Content="14 Вариант"/>
+                        </ComboBox>
+                        <Label Content="Метод оптимизации:"/>
+                        <ComboBox x:Name="OptimTypeComboBox" SelectedIndex="0" SelectionChanged="OptimTypeComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Комплекс-метод Бокса"/>
+                            <ComboBoxItem Content="Метод поочередного варьирования"/>
+                            <ComboBoxItem Content="Метод полного перебора"/>
+                        </ComboBox>
+                        <Label Content="Вид:"/>
+                        <ComboBox x:Name="ViewModeComboBox" SelectedIndex="0" 
+                              SelectionChanged="ViewModeComboBox_SelectionChanged">
+                            <ComboBoxItem Content="2D График"/>
+                            <ComboBoxItem Content="3D График"/>
+                            <ComboBoxItem Content="Таблица"/>
+                        </ComboBox>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="MainBox" Header="Параметры оптимизации" Margin="0,0,0,10">
+                    <StackPanel>
+                        <Label Content="Рабочие объемы реакторов, м^3:"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="V1:" Width="40"/>
+                            <TextBox x:Name="V1TextBox" Text="11,0" Width="60" Height="18"/>
+                            <Label Content="V2:" Width="40" Margin="10,0,0,0"/>
+                            <TextBox x:Name="V2TextBox" Text="7,0" Width="60" Height="18"/>
+                        </StackPanel>
+                        <Label Content="Объемный расход компонента A1, м^3/ч:"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="От:" Width="40"/>
+                            <TextBox x:Name="A1MinTextBox" Text="1,0" Width="60" Height="18"/>
+                            <Label Content="До:" Width="40" Margin="10,0,0,0"/>
+                            <TextBox x:Name="A1MaxTextBox" Text="10,0" Width="60" Height="18"/>
+                        </StackPanel>
+
+                        <Label Content="Объемный расход компонента A2, м^3/ч:" Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="От:" Width="40"/>
+                            <TextBox x:Name="A2MinTextBox" Text="1,0" Width="60" Height="18"/>
+                            <Label Content="До:" Width="40" Margin="10,0,0,0"/>
+                            <TextBox x:Name="A2MaxTextBox" Text="10,0" Width="60" Height="18"/>
+                        </StackPanel>
+                        <StackPanel x:Name="StartPanel" Orientation="Vertical" Visibility="Collapsed">
+                            <Label Name="StartLbl" Content="Начальные объемные расходы компонентов, м^3/ч:"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="A1:" Width="40"/>
+                                <TextBox x:Name="A1StartTextBox" Text="2,0" Width="60"/>
+                                <Label Content="A2:" Width="40" Margin="10,0,0,0"/>
+                                <TextBox x:Name="A2StartTextBox" Text="3,0" Width="60"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Label Content="Предел суммарной производительности:" Margin="0,10,0,0"/>
+                        <TextBox x:Name="ProdLimitTextBox" Text="5,0" Width="100" Height="18"/>
+
+                        <Label Content="Длина смены, ч:" Margin="0,10,0,0"/>
+                        <TextBox x:Name="ShiftLenTextBox" Text="8" Width="100"/>
+                        <Label Content="Точность решения, м^3/ч:" Margin="0,10,0,0"/>
+                        <TextBox x:Name="PrecisionTextBox" Text="0,1" Width="100"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <Button Name="OptimizeButton" Content="Оптимизировать" 
+                    Height="40" Margin="0,10,0,0" Click="Btn_Click"/>
+
+                <GroupBox Header="Результаты" Margin="0,20,0,0">
+                    <StackPanel>
+                        <Label x:Name="Lbl1" Content=""/>
+                        <Label x:Name="Lbl1Vals" Content=""/>
+                        <Label x:Name="Lbl2" Content=""/>
+                        <Label x:Name="Lbl2Vals" Content=""/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+
+            <!-- Right Panel - Chart View -->
+            <Grid Grid.Column="1" Margin="10">
+                <!-- 2D Chart -->
+                <ig:XamDataChart x:Name="PlotScatter" Visibility="Visible">
+                    <ig:XamDataChart.Axes>
+                        <ig:NumericXAxis x:Name="XAxis" MinimumValue="-10" MaximumValue="10" Title="A1"/>
+                        <ig:NumericYAxis x:Name="YAxis" MinimumValue="-10" MaximumValue="10" Title="A2"/>
+                    </ig:XamDataChart.Axes>
+                    <ig:XamDataChart.Series>
+                        <ig:ScatterContourSeries Name="Contour"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        Resolution="1">
+                        </ig:ScatterContourSeries>
+                        <ig:ScatterLineSeries Name="TrajectorySeries"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        MarkerType="Circle"
+                        MarkerBrush="Red"
+                        MarkerOutline="DarkRed"/>
+                        <ig:ScatterSeries Name="BestValue" 
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        MarkerOutline="LimeGreen"/>
+                        <ig:ScatterSeries Name="StartValue"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        MarkerType="Circle"
+                        MarkerBrush="Blue"
+                        MarkerOutline="BlueViolet"/>
+                        <ig:ScatterLineSeries Name="LimitA1"
+                        XMemberPath="X"
+                        YMemberPath="Y"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        Thickness="2"
+                        Brush="Black"
+                        MarkerType="None"/>
+                        <ig:ScatterLineSeries Name="LimitA2"
+                        XMemberPath="X"
+                        YMemberPath="Y"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        Thickness="2"
+                        Brush="Black"
+                        MarkerType="None"/>
+                        <ig:ScatterLineSeries Name="LimitProductivity"
+                        XMemberPath="X"
+                        YMemberPath="Y"
+                        XAxis="{Binding ElementName=XAxis}"
+                        YAxis="{Binding ElementName=YAxis}"
+                        Thickness="2"
+                        Brush="Black"
+                        MarkerType="None"/>
+
+                    </ig:XamDataChart.Series>
+                </ig:XamDataChart>
+
+                <!-- 3D Surface -->
+                <ig:XamScatterSurface3D x:Name="surfaceChart" Visibility="Collapsed" />
+
+                <DataGrid Name="ValuesTable"
+                      CanUserDeleteRows="False" CanUserAddRows="False" IsReadOnly="True" AutoGenerateColumns="False" Visibility="Collapsed">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Header="A1" Binding="{Binding Path=X, StringFormat='0.00'}" />
+                        <DataGridTextColumn Width="*" Header="A2" Binding="{Binding Path=Y, StringFormat='0.00'}" />
+                        <DataGridTextColumn Width="*" Header="S(A1, A2)" Binding="{Binding Path=Z, StringFormat='0.00'}" />
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>
